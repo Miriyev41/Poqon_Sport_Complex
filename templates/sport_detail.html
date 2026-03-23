@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ sport_name }} Courts | SportsHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; background-color: #f8f9fa; }
+    .header-area { background-color: rgba(15, 23, 42, 0.98); padding: 15px 0; }
+    .page-heading { padding: 150px 0 80px 0; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; text-align: center; }
+    .court-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 30px; transition: 0.3s; border: 1px solid #e2e8f0; }
+    .court-card:hover { transform: scale(1.02); border-color: #10b981; }
+    .court-body { padding: 30px 25px; text-align: center; }
+    .book-btn { width: 100%; background: #10b981; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 700; transition: 0.3s; text-transform: uppercase; }
+    .book-btn:hover { background: #059669; color: white; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header class="header-area header-sticky">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center">
+            <a href="/" style="color: #fff; font-size: 28px; font-weight: 900; text-decoration: none;">
+              <i class="fa fa-trophy" style="color: #10b981;"></i> SportsHub
+            </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-heading">
+    <div class="container">
+      <h1 style="font-weight: 900; font-size: 48px; margin-bottom: 10px;">{{ sport_name }} Facilities</h1>
+      <p style="font-size: 18px; color: #cbd5e1;">Select a specific court below to view the calendar and available time slots.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding: 80px 0;">
+    <div class="row justify-content-center">
+      
+      {% for court in courts %}
+      <div class="col-lg-4 col-md-6">
+        <div class="court-card">
+          <div class="court-body">
+            <i class="fa fa-map-marker-alt" style="font-size: 40px; color: #3b82f6; margin-bottom: 20px;"></i>
+            
+            <h3 style="font-weight: 800; color: #0f172a; margin-bottom: 15px;">{{ court.name }}</h3>
+            <p style="color: #64748b; margin-bottom: 25px;"><i class="fa fa-check-circle" style="color: #10b981;"></i> Status: Active</p>
+            
+            <a href="#" class="btn book-btn">View Calendar</a>
+          </div>
+        </div>
+      </div>
+      
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <i class="fa fa-exclamation-circle" style="font-size: 60px; color: #cbd5e1; margin-bottom: 20px;"></i>
+        <h3 style="color: #64748b; font-weight: 700;">No {{ sport_name }} courts available.</h3>
+        <p>Please check back later or contact the facility manager.</p>
+        <a href="/" class="btn btn-secondary mt-3">Return Home</a>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</body>
+</html>
