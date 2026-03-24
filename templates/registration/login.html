@@ -3,75 +3,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>SportsHub | Secure Login</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <title>Login | SportsHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
   <style>
-    body { 
-      font-family: 'Montserrat', sans-serif; 
-      background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('{% static "assets/images/banner-bg.jpg" %}') center/cover;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .login-card {
-      background: white;
-      padding: 50px 40px;
-      border-radius: 15px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-      width: 100%;
-      max-width: 450px;
-      text-align: center;
-    }
-    .form-control {
-      border-radius: 8px;
-      padding: 12px 15px;
-      margin-bottom: 20px;
-      border: 1px solid #cbd5e1;
-    }
-    .login-btn {
-      width: 100%;
-      background: #10b981;
-      color: white;
-      border: none;
-      padding: 15px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 16px;
-      transition: 0.3s;
-      text-transform: uppercase;
-    }
-    .login-btn:hover { background: #059669; }
+    body { font-family: 'Montserrat', sans-serif; background-color: #f1f5f9; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    
+    .auth-card { background: #fff; border-radius: 20px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08); overflow: hidden; display: flex; max-width: 900px; width: 100%; border: 1px solid #e2e8f0; }
+    
+    .auth-image { background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 58, 138, 0.9)), url('{% static "assets/images/banner-bg.jpg" %}') center/cover; width: 50%; padding: 60px; color: white; display: flex; flex-direction: column; justify-content: center; }
+    .auth-form-container { width: 50%; padding: 60px; background: #ffffff; text-align: center; }
+    
+    /* Magic CSS to make Django's forms look beautiful automatically */
+    .auth-form input { width: 100%; padding: 15px 20px; border-radius: 10px; border: 2px solid #e2e8f0; margin-bottom: 25px; font-family: 'Montserrat', sans-serif; font-weight: 600; color: #0f172a; transition: 0.3s; background: #f8fafc; }
+    .auth-form input:focus { border-color: #3b82f6; outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+    .auth-form label { font-weight: 700; color: #64748b; margin-bottom: 8px; display: block; text-align: left; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .submit-btn { width: 100%; background: #10b981; color: white; border: none; padding: 16px; border-radius: 10px; font-weight: 800; font-size: 16px; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px; }
+    .submit-btn:hover { background: #059669; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); }
+    
+    @media (max-width: 768px) { .auth-card { flex-direction: column; } .auth-image, .auth-form-container { width: 100%; } .auth-image { padding: 40px; text-align: center; } }
   </style>
 </head>
 <body>
 
-  <div class="login-card">
-    <a href="/" style="text-decoration: none;">
-      <h2 style="color: #0f172a; font-weight: 800; margin-bottom: 30px;">
-        <i class="fa fa-trophy" style="color: #10b981;"></i> SportsHub
-      </h2>
-    </a>
-    <p style="color: #64748b; margin-bottom: 30px;">Sign in to book your premium courts.</p>
-    
-    {% if form.errors %}
-      <div class="alert alert-danger" style="font-size: 14px; border-radius: 8px;">
-        Invalid username or password. Please try again.
+  <div class="container p-3">
+    <div class="auth-card mx-auto">
+      
+      <div class="auth-image">
+        <a href="/" style="color: #10b981; font-size: 32px; font-weight: 900; text-decoration: none; margin-bottom: 20px;">
+          <i class="fa fa-trophy"></i> SportsHub
+        </a>
+        <h2 style="font-weight: 900; font-size: 40px; line-height: 1.2; margin-bottom: 20px;">Welcome<br>Back.</h2>
+        <p style="color: #cbd5e1; font-size: 16px; line-height: 1.6;">Log in to manage your premium facility reservations and view your upcoming schedule.</p>
       </div>
-    {% endif %}
 
-    <form method="post">
-      {% csrf_token %}
-      <input type="text" name="username" class="form-control" placeholder="Username" required autofocus>
-      <input type="password" name="password" class="form-control" placeholder="Password" required>
-      <button type="submit" class="login-btn">Secure Login</button>
-    </form>
-    
-    <p style="margin-top: 25px; font-size: 14px; color: #64748b;">
-      Don't have an account? <a href="#" style="color: #10b981; font-weight: 600;">Register here</a>
-    </p>
+      <div class="auth-form-container">
+        <h3 style="font-weight: 900; color: #0f172a; margin-bottom: 10px; font-size: 28px;">Member Login</h3>
+        <p style="color: #64748b; margin-bottom: 30px; font-size: 15px;">Enter your credentials below.</p>
+        
+        {% if form.errors %}
+          <div class="alert alert-danger" style="border-radius: 10px; font-weight: 600; font-size: 14px;">
+            <i class="fa fa-exclamation-circle mr-1"></i> Invalid username or password.
+          </div>
+        {% endif %}
+
+        <form method="post" class="auth-form">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="submit-btn">Secure Login <i class="fa fa-lock ml-2"></i></button>
+        </form>
+        
+        <div style="margin-top: 30px; border-top: 2px solid #f1f5f9; padding-top: 20px;">
+          <p style="color: #64748b; font-weight: 600; font-size: 14px;">
+            Don't have a membership? <br>
+            <a href="{% url 'signup' %}" style="color: #3b82f6; text-decoration: none; font-weight: 800;">Create an Account <i class="fa fa-arrow-right ml-1"></i></a>
+          </p>
+        </div>
+      </div>
+
+    </div>
   </div>
 
 </body>

@@ -1,0 +1,249 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Date | SportsHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f1f5f9; /* Soft slate background */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Sleek Navbar */
+    .navbar-custom { background: #0f172a; padding: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    
+    /* Main Centered Wrapper */
+    .booking-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    /* The Premium Split Card */
+    .booking-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(15, 23, 42, 0.1);
+      display: flex;
+      overflow: hidden;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    /* Left Side: Court Info */
+    .booking-info {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 60px 50px;
+      width: 45%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .booking-info .bg-icon {
+      position: absolute;
+      right: -30px;
+      bottom: -30px;
+      font-size: 280px;
+      opacity: 0.03;
+      transform: rotate(-15deg);
+    }
+    .sport-badge {
+      background: rgba(255,255,255,0.15);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      backdrop-filter: blur(5px);
+    }
+
+    /* Right Side: Form Action */
+    .booking-action {
+      padding: 60px 50px;
+      width: 55%;
+      background: #ffffff;
+      position: relative;
+    }
+
+    /* Progress Indicators */
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 50px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #e2e8f0;
+      z-index: 1;
+    }
+    .step {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .step.active { 
+      background: #10b981; 
+      color: white; 
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.15); 
+    }
+
+    /* Custom Input Styling */
+    .date-container { margin-bottom: 45px; }
+    .date-label { font-weight: 800; color: #0f172a; font-size: 16px; margin-bottom: 15px; display: block; text-transform: uppercase; letter-spacing: 0.5px;}
+    .date-input-wrapper {
+      position: relative;
+    }
+    .date-input-wrapper i {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #3b82f6;
+      font-size: 20px;
+    }
+    .date-input {
+      width: 100%;
+      padding: 20px 20px 20px 60px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      font-size: 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #0f172a;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+    .date-input:focus { border-color: #3b82f6; outline: none; background: #fff; box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.1); }
+    
+    /* Massive Modern Button */
+    .next-btn {
+      width: 100%;
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 16px;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+    }
+    .next-btn:hover { background: #059669; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(16, 185, 129, 0.35); }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .booking-card { flex-direction: column; }
+      .booking-info, .booking-action { width: 100%; }
+      .booking-info { padding: 40px 30px; }
+      .booking-action { padding: 40px 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar-custom">
+    <div class="container text-center">
+      <a href="/" style="color: #fff; font-size: 26px; font-weight: 900; text-decoration: none;">
+        <i class="fa fa-trophy" style="color: #10b981;"></i> SportsHub
+      </a>
+    </div>
+  </div>
+
+  <div class="booking-wrapper container">
+    <div class="booking-card">
+      
+      <div class="booking-info">
+        <i class="fa fa-map-marker-alt bg-icon"></i>
+        
+        <div>
+          <div class="sport-badge"><i class="fa fa-tag mr-2"></i>{{ court.sport_type }} Facility</div>
+          <h2 style="font-weight: 900; font-size: 40px; margin-bottom: 25px; line-height: 1.1;">{{ court.name }}</h2>
+          <p style="color: #cbd5e1; font-size: 16px; line-height: 1.7; margin-bottom: 40px;">
+            You are initiating a booking for one of our premium courts. Select your desired date to query the database for real-time availability.
+          </p>
+        </div>
+
+        <ul style="list-style: none; padding: 0; color: #f8fafc; font-weight: 600; font-size: 15px;">
+          <li style="margin-bottom: 15px;"><i class="fa fa-check-circle" style="color: #10b981; font-size: 18px; margin-right: 12px; vertical-align: middle;"></i> Automated limit checking</li>
+          <li style="margin-bottom: 15px;"><i class="fa fa-check-circle" style="color: #10b981; font-size: 18px; margin-right: 12px; vertical-align: middle;"></i> Manager dashboard integration</li>
+          <li><i class="fa fa-check-circle" style="color: #10b981; font-size: 18px; margin-right: 12px; vertical-align: middle;"></i> Webhook conflict monitoring</li>
+        </ul>
+      </div>
+
+      <div class="booking-action">
+        
+        <div class="steps">
+          <div class="step active">1</div>
+          <div class="step">2</div>
+          <div class="step">3</div>
+        </div>
+
+        <h3 style="font-weight: 900; color: #0f172a; margin-bottom: 10px; font-size: 28px;">When do you want to play?</h3>
+        <p style="color: #64748b; margin-bottom: 40px; font-size: 16px;">Select a date to fetch available time slots.</p>
+
+        <form method="GET" action="{% url 'time_slots' court.id %}">
+          <div class="date-container">
+            <label class="date-label">Session Date</label>
+            <div class="date-input-wrapper">
+              <i class="fa fa-calendar-day"></i>
+              <input type="date" name="selected_date" id="bookingDate" class="date-input" required>
+            </div>
+          </div>
+          
+          <button type="submit" class="next-btn">
+            Continue to Time Slots <i class="fa fa-arrow-right ml-2"></i>
+          </button>
+        </form>
+
+        <div class="text-center" style="margin-top: 30px;">
+          <a href="javascript:history.back()" style="color: #94a3b8; font-weight: 700; text-decoration: none; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
+            <i class="fa fa-arrow-left mr-2"></i> Cancel & Return
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Prevent selecting dates in the past
+      var today = new Date().toISOString().split('T')[0];
+      document.getElementById('bookingDate').setAttribute('min', today);
+    });
+  </script>
+
+</body>
+</html>

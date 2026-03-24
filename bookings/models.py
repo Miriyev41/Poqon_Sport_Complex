@@ -13,13 +13,15 @@ class CustomUser(AbstractUser):
 
 # 2. The Court Inventory
 class Court(models.Model):
-    name = models.CharField(max_length=100) # e.g., "Volleyball Court 1"
-    sport_type = models.CharField(max_length=50) # e.g., "Tennis", "Basketball"
-    is_active = models.BooleanField(default=True) # Manager can disable for maintenance
+    name = models.CharField(max_length=100)
+    sport_type = models.CharField(max_length=50)
+    is_active = models.BooleanField(default=True)
+    
+    # ADD THIS NEW LINE:
+    price = models.DecimalField(max_digits=6, decimal_places=2, default=25.00)
 
     def __str__(self):
-        return f"{self.name} ({self.sport_type})"
-
+        return self.name
 # 3. The Booking Transaction
 class Booking(models.Model):
     STATUS_CHOICES = (

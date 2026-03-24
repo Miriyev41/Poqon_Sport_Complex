@@ -21,8 +21,18 @@ from bookings import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
+
+    # NEW: Our custom signup route
+    path('accounts/signup/', views.signup, name='signup'),
+
+    # Django's built-in auth routes (login, logout, etc.)
     path('accounts/', include('django.contrib.auth.urls')),
-    
-    # NEW: The route for specific sport categories
-    path('sport/<str:sport_name>/', views.sport_detail, name='sport_detail'), 
+
+    path('search/', views.search_courts, name='search_courts'),
+    path('sport/<str:sport_name>/', views.sport_detail, name='sport_detail'),
+    path('court/<int:court_id>/', views.court_calendar, name='court_calendar'),
+    path('court/<int:court_id>/times/', views.time_slots, name='time_slots'),
+    path('book/confirm/', views.confirm_booking, name='confirm_booking'),
+    path('dashboard/', views.user_dashboard, name='user_dashboard'),
+    path('manager/', views.manager_dashboard, name='manager_dashboard'),
 ]

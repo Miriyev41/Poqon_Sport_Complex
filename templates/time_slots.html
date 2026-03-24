@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Time | SportsHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; background-color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
+    .navbar-custom { background: #0f172a; padding: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .booking-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+    .booking-card { background: #fff; border-radius: 24px; box-shadow: 0 25px 50px rgba(15, 23, 42, 0.1); display: flex; overflow: hidden; max-width: 1000px; width: 100%; }
+    
+    .booking-info { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; padding: 60px 50px; width: 45%; display: flex; flex-direction: column; justify-content: center; position: relative; }
+    .booking-info .bg-icon { position: absolute; right: -30px; bottom: -30px; font-size: 280px; opacity: 0.03; transform: rotate(-15deg); }
+    .sport-badge { background: rgba(255,255,255,0.15); padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+    
+    .booking-action { padding: 60px 50px; width: 55%; background: #ffffff; }
+    
+    /* Progress Indicators */
+    .steps { display: flex; justify-content: space-between; margin-bottom: 50px; position: relative; }
+    .steps::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 3px; background: #e2e8f0; z-index: 1; }
+    .step { width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; position: relative; z-index: 2; }
+    .step.active { background: #10b981; color: white; box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.15); }
+    .step.completed { background: #3b82f6; color: white; }
+
+    /* Time Slot Grid */
+    .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
+    
+    /* Custom Radio Buttons disguised as sleek boxes */
+    .time-slot-input { display: none; }
+    .time-slot-label {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 15px 10px;
+      text-align: center;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .time-slot-label:hover { border-color: #3b82f6; background: #eff6ff; }
+    .time-slot-input:checked + .time-slot-label { background: #3b82f6; border-color: #3b82f6; color: white; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+    
+    /* Disabled Slots */
+    .time-slot-disabled {
+      background: #f1f5f9;
+      border: 2px solid #f1f5f9;
+      border-radius: 12px;
+      padding: 15px 10px;
+      text-align: center;
+      font-weight: 700;
+      color: #94a3b8;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .next-btn { width: 100%; background: #10b981; color: white; border: none; padding: 20px; border-radius: 14px; font-weight: 800; font-size: 16px; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1.5px; }
+    .next-btn:hover { background: #059669; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(16, 185, 129, 0.35); }
+  </style>
+</head>
+<body>
+
+  <div class="navbar-custom">
+    <div class="container text-center">
+      <a href="/" style="color: #fff; font-size: 26px; font-weight: 900; text-decoration: none;"><i class="fa fa-trophy" style="color: #10b981;"></i> SportsHub</a>
+    </div>
+  </div>
+
+  <div class="booking-wrapper container">
+    <div class="booking-card">
+      
+      <div class="booking-info">
+        <i class="fa fa-clock bg-icon"></i>
+        <div>
+          <div class="sport-badge">Date Selected</div>
+          <h2 style="font-weight: 900; font-size: 40px; margin-bottom: 20px; line-height: 1.1;">{{ selected_date }}</h2>
+          <h4 style="color: #cbd5e1; font-weight: 600; margin-bottom: 40px;">{{ court.name }}</h4>
+        </div>
+      </div>
+
+      <div class="booking-action">
+        <div class="steps">
+          <div class="step completed"><i class="fa fa-check"></i></div>
+          <div class="step active">2</div>
+          <div class="step">3</div>
+        </div>
+
+        <h3 style="font-weight: 900; color: #0f172a; margin-bottom: 10px; font-size: 28px;">Select an Hour</h3>
+        <p style="color: #64748b; margin-bottom: 40px; font-size: 16px;">Sessions run for exactly 60 minutes.</p>
+
+        <form method="POST" action="{% url 'confirm_booking' %}">
+          {% csrf_token %}
+          <input type="hidden" name="selected_date" value="{{ selected_date }}">
+          
+          <div class="time-grid">
+            {% for slot in all_slots %}
+              {% if slot in booked_times %}
+                <div class="time-slot-disabled">{{ slot }}</div>
+              {% else %}
+                <div>
+                  <input type="radio" name="selected_time" id="time_{{ slot }}" value="{{ slot }}" class="time-slot-input" required>
+                  <label for="time_{{ slot }}" class="time-slot-label">{{ slot }}</label>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          
+          <button type="submit" class="next-btn">Review & Confirm <i class="fa fa-check-circle ml-2"></i></button>
+        </form>
+
+        <div class="text-center" style="margin-top: 30px;">
+          <a href="javascript:history.back()" style="color: #94a3b8; font-weight: 700; text-decoration: none; font-size: 14px; text-transform: uppercase;">
+            <i class="fa fa-arrow-left mr-2"></i> Pick a different date
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

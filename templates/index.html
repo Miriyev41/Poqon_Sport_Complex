@@ -9,7 +9,6 @@
 
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
   <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
   <link rel="stylesheet" href="{% static 'assets/css/templatemo-plot-listing.css' %}">
@@ -18,45 +17,33 @@
 
   <style>
     body { font-family: 'Montserrat', sans-serif; background-color: #f8f9fa; }
-    
-    /* Navigation & Hero */
     .header-area { background-color: rgba(15, 23, 42, 0.98); padding: 15px 0; }
     .main-banner { padding: 180px 0 120px 0; background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('{% static "assets/images/banner-bg.jpg" %}') center/cover; }
-    
-    /* Section Headers */
     .section-title { font-weight: 800; color: #0f172a; margin-bottom: 15px; font-size: 36px; text-transform: uppercase; letter-spacing: 1px;}
     .section-subtitle { color: #64748b; font-size: 18px; margin-bottom: 50px; }
     
-    /* Category Cards */
-    .sport-category-card { background: #fff; border-radius: 12px; padding: 30px 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; border-bottom: 4px solid transparent; height: 100%; }
+    /* Sport Category Buttons */
+    .sport-category-card { background: #fff; border-radius: 12px; padding: 30px 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; border-bottom: 4px solid transparent; height: 100%; cursor: pointer; }
     .sport-category-card:hover { transform: translateY(-10px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); border-bottom: 4px solid #10b981; }
     .sport-icon { font-size: 45px; color: #3b82f6; margin-bottom: 20px; }
     
-    /* Step Cards (How it works) */
     .step-card { padding: 30px; text-align: center; }
     .step-number { width: 60px; height: 60px; background: #10b981; color: white; border-radius: 50%; font-size: 24px; font-weight: bold; line-height: 60px; margin: 0 auto 20px auto; }
     
-    /* Database Court Cards */
-    .court-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 30px; transition: 0.3s; }
-    .court-card:hover { transform: scale(1.02); }
-    .court-header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; padding: 25px 20px; text-align: center; }
+    /* Dynamic Court Cards */
+    .court-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); margin-bottom: 30px; transition: 0.3s; border: 1px solid #e2e8f0; }
+    .court-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12); border-color: #3b82f6;}
     .court-body { padding: 30px 25px; }
-    .status-badge { padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: 700; text-transform: uppercase; }
-    .status-open { background: #d1fae5; color: #065f46; }
-    .status-closed { background: #fee2e2; color: #991b1b; }
-    .book-btn { width: 100%; background: #10b981; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 700; font-size: 16px; transition: 0.3s; text-transform: uppercase;}
-    .book-btn:hover { background: #059669; color: white; text-decoration: none; }
     
-    /* Pricing Tables */
-    .pricing-card { background: #fff; border-radius: 15px; padding: 40px 30px; text-align: center; border: 1px solid #e2e8f0; }
-    .pricing-card.premium { border: 2px solid #10b981; box-shadow: 0 15px 30px rgba(16, 185, 129, 0.15); transform: scale(1.05);}
-    .price-tag { font-size: 48px; font-weight: 800; color: #0f172a; margin: 20px 0; }
-    .pricing-list { list-style: none; padding: 0; margin-bottom: 30px; text-align: left;}
-    .pricing-list li { margin-bottom: 15px; color: #475569; }
-    .pricing-list i { color: #10b981; margin-right: 10px; }
+    /* Smooth reveal for the dynamic section */
+    #dynamic-courts-section { display: none; padding: 80px 0; background: #fff; border-top: 1px solid #e2e8f0; animation: fadeIn 0.5s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* FAQ Section */
-    .faq-box { background: #fff; padding: 20px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #3b82f6; }
+    /* Footer Enhancements */
+    .footer-link { color: #94a3b8; text-decoration: none; transition: 0.3s; }
+    .footer-link:hover { color: #10b981; padding-left: 5px; text-decoration: none;}
+    .social-icon { background: rgba(255,255,255,0.05); color: #cbd5e1; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; transition: 0.3s; }
+    .social-icon:hover { background: #10b981; color: white; transform: translateY(-3px); text-decoration: none; }
   </style>
 </head>
 
@@ -73,8 +60,6 @@
             <ul class="nav">
               <li><a href="/" class="active">Home</a></li>
               <li><a href="#how-it-works">How It Works</a></li>
-              <li><a href="#courts">Live Inventory</a></li>
-              
               {% if user.is_authenticated %}
                 <li><a href="#" style="color: #10b981; font-weight: 700;">Hello, {{ user.username }}</a></li>
                 <li>
@@ -103,9 +88,139 @@
           <p style="color: #cbd5e1; font-size: 20px; margin-bottom: 40px;">
             The central automated booking system for professional-grade Soccer, Handball, Basketball, Volleyball, Hockey, and Tennis facilities.
           </p>
-          <a href="#courts" class="btn" style="background: #10b981; color: white; padding: 15px 40px; border-radius: 30px; font-weight: 700; font-size: 18px;">Find A Court Now</a>
+          
+          <form id="search-form" method="GET" action="{% url 'search_courts' %}">
+            <div class="row justify-content-center bg-white p-3" style="border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+              <div class="col-lg-3 col-md-6 mb-3 mb-lg-0 align-self-center">
+                  <select name="sport" class="form-select" style="border: none; font-weight: 600; color: #0f172a;" required>
+                      <option value="" disabled selected>Select Sport</option>
+                      <option value="Soccer">Soccer</option>
+                      <option value="Handball">Handball</option>
+                      <option value="Basketball">Basketball</option>
+                      <option value="Volleyball">Volleyball</option>
+                      <option value="Hockey">Hockey</option>
+                      <option value="Tennis">Tennis</option>
+                  </select>
+              </div>
+              <div class="col-lg-3 col-md-6 mb-3 mb-lg-0 align-self-center border-start">
+                  <input type="date" name="date" id="searchDate" class="form-control" style="border: none; font-weight: 600; color: #0f172a;" required>
+              </div>
+              <div class="col-lg-3 col-md-6 mb-3 mb-lg-0 align-self-center border-start">
+                  <select name="time" class="form-select" style="border: none; font-weight: 600; color: #0f172a;" required>
+                      <option value="" disabled selected>Select Hour</option>
+                      <option value="09:00">09:00</option>
+                      <option value="10:00">10:00</option>
+                      <option value="11:00">11:00</option>
+                      <option value="12:00">12:00</option>
+                      <option value="13:00">13:00</option>
+                      <option value="14:00">14:00</option>
+                      <option value="15:00">15:00</option>
+                      <option value="16:00">16:00</option>
+                      <option value="17:00">17:00</option>
+                      <option value="18:00">18:00</option>
+                      <option value="19:00">19:00</option>
+                      <option value="20:00">20:00</option>
+                      <option value="21:00">21:00</option>
+                      <option value="22:00">22:00</option>
+                      <option value="23:00">23:00</option>
+                      <option value="00:00">00:00</option>
+                      <option value="01:00">01:00</option>
+                  </select>
+              </div>
+              <div class="col-lg-3 col-md-6 align-self-center">                        
+                  <button type="submit" class="btn w-100" style="background: #10b981; color: white; font-weight: 800; padding: 12px; border-radius: 10px;">
+                    <i class="fa fa-search mr-2"></i> Find Court
+                  </button>
+              </div>
+            </div>
+          </form>
+
         </div>
       </div>
+    </div>
+  </div>
+
+  <div style="padding: 100px 0; background: #f8f9fa;">
+    <div class="container">
+      <div class="row text-center mb-5">
+        <div class="col-12">
+          <h2 class="section-title">Explore Facilities</h2>
+          <p class="section-subtitle">Select a sport below to view our premium court gallery.</p>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-4"><div class="sport-category-card" onclick="filterCourts('Soccer')"><i class="fa fa-futbol sport-icon"></i><h5 style="font-weight: 700;">Soccer</h5></div></div>
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-4"><div class="sport-category-card" onclick="filterCourts('Handball')"><i class="fa fa-running sport-icon"></i><h5 style="font-weight: 700;">Handball</h5></div></div>
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-4"><div class="sport-category-card" onclick="filterCourts('Basketball')"><i class="fa fa-basketball-ball sport-icon"></i><h5 style="font-weight: 700;">Basketball</h5></div></div>
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-4"><div class="sport-category-card" onclick="filterCourts('Volleyball')"><i class="fa fa-volleyball-ball sport-icon"></i><h5 style="font-weight: 700;">Volleyball</h5></div></div>
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-4"><div class="sport-category-card" onclick="filterCourts('Hockey')"><i class="fa fa-hockey-puck sport-icon"></i><h5 style="font-weight: 700;">Hockey</h5></div></div>
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-4"><div class="sport-category-card" onclick="filterCourts('Tennis')"><i class="fa fa-table-tennis sport-icon"></i><h5 style="font-weight: 700;">Tennis</h5></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dynamic-courts-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-12 text-center">
+          <h2 class="section-title" id="dynamic-sport-title">Courts</h2>
+          <p class="section-subtitle">Swipe through the gallery. Use the search bar above to check availability.</p>
+        </div>
+      </div>
+      
+      <div class="row" id="courts-container">
+        {% for court in courts %}
+        <div class="col-lg-4 col-md-6 dynamic-court-item" data-sport="{{ court.sport_type }}" style="display: none;">
+          <div class="court-card">
+            
+            <div id="carouselCourt{{ court.id }}" class="carousel slide" data-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="https://placehold.co/600x400/0f172a/10b981?text={{ court.sport_type }}+Court+1" class="d-block w-100" alt="Court Image">
+                </div>
+                <div class="carousel-item">
+                  <img src="https://placehold.co/600x400/1e3a8a/ffffff?text={{ court.sport_type }}+Court+2" class="d-block w-100" alt="Court Image">
+                </div>
+              </div>
+              <a class="carousel-control-prev" href="#carouselCourt{{ court.id }}" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+              </a>
+              <a class="carousel-control-next" href="#carouselCourt{{ court.id }}" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+              </a>
+            </div>
+
+            <div class="court-body">
+              <h4 style="margin: 0 0 15px 0; font-weight: 800; font-size: 22px; color: #0f172a;">{{ court.name }}</h4>
+              
+              <div class="d-flex justify-content-between align-items-center">
+                <span style="font-weight: 700; color: #64748b; font-size: 14px;">
+                  <i class="fa fa-tag mr-1"></i> {{ court.sport_type }}
+                </span>
+                
+                <span style="font-weight: 800; color: #10b981; font-size: 20px;">
+                  ${{ court.price }}<span style="font-size: 14px; color: #94a3b8; font-weight: 600;">/hr</span>
+                </span>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5 w-100">
+          <i class="fa fa-database" style="font-size: 60px; color: #cbd5e1; margin-bottom: 20px;"></i>
+          <h3 style="color: #64748b; font-weight: 700;">Database is currently empty.</h3>
+        </div>
+        {% endfor %}
+      </div>
+      
+      <div id="no-courts-message" class="text-center w-100 py-4" style="display: none;">
+        <i class="fa fa-exclamation-circle" style="font-size: 50px; color: #cbd5e1; margin-bottom: 15px;"></i>
+        <h4 style="color: #64748b; font-weight: 700;">No active courts found for this sport.</h4>
+      </div>
+
     </div>
   </div>
 
@@ -118,212 +233,68 @@
         </div>
       </div>
       <div class="row">
-        <div class="col-lg-4">
-          <div class="step-card">
-            <div class="step-number">1</div>
-            <h4 style="font-weight: 700; margin-bottom: 15px;">Select Your Sport</h4>
-            <p class="text-muted">Choose from our 6 professional-grade sporting categories and browse live availability.</p>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="step-card">
-            <div class="step-number">2</div>
-            <h4 style="font-weight: 700; margin-bottom: 15px;">Book Your Slot</h4>
-            <p class="text-muted">Submit your reservation. Our system automatically checks your weekly membership quota.</p>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="step-card">
-            <div class="step-number">3</div>
-            <h4 style="font-weight: 700; margin-bottom: 15px;">Get Approved</h4>
-            <p class="text-muted">Our management team reviews pending requests. Once approved, you are ready to play!</p>
-          </div>
-        </div>
+        <div class="col-lg-4"><div class="step-card"><div class="step-number">1</div><h4 style="font-weight: 700; margin-bottom: 15px;">Select Your Sport</h4><p class="text-muted">Choose from our 6 professional-grade sporting categories and browse live availability.</p></div></div>
+        <div class="col-lg-4"><div class="step-card"><div class="step-number">2</div><h4 style="font-weight: 700; margin-bottom: 15px;">Book Your Slot</h4><p class="text-muted">Submit your reservation. Our system automatically checks your weekly membership quota.</p></div></div>
+        <div class="col-lg-4"><div class="step-card"><div class="step-number">3</div><h4 style="font-weight: 700; margin-bottom: 15px;">Get Approved</h4><p class="text-muted">Our management team reviews pending requests. Once approved, you are ready to play!</p></div></div>
       </div>
     </div>
   </div>
 
-  <div style="padding: 80px 0; background: #f8f9fa;">
-    <div class="container">
-      <div class="row text-center mb-5">
-        <div class="row justify-content-center">
-        <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
-          <a href="{% url 'sport_detail' 'Soccer' %}" style="text-decoration: none; color: inherit;">
-            <div class="sport-category-card"><i class="fa fa-futbol sport-icon"></i><h5 style="font-weight: 700;">Soccer</h5></div>
-          </a>
-        </div>
-        <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
-          <a href="{% url 'sport_detail' 'Handball' %}" style="text-decoration: none; color: inherit;">
-            <div class="sport-category-card"><i class="fa fa-running sport-icon"></i><h5 style="font-weight: 700;">Handball</h5></div>
-          </a>
-        </div>
-        <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
-          <a href="{% url 'sport_detail' 'Basketball' %}" style="text-decoration: none; color: inherit;">
-            <div class="sport-category-card"><i class="fa fa-basketball-ball sport-icon"></i><h5 style="font-weight: 700;">Basketball</h5></div>
-          </a>
-        </div>
-        <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
-          <a href="{% url 'sport_detail' 'Volleyball' %}" style="text-decoration: none; color: inherit;">
-            <div class="sport-category-card"><i class="fa fa-volleyball-ball sport-icon"></i><h5 style="font-weight: 700;">Volleyball</h5></div>
-          </a>
-        </div>
-        <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
-          <a href="{% url 'sport_detail' 'Hockey' %}" style="text-decoration: none; color: inherit;">
-            <div class="sport-category-card"><i class="fa fa-hockey-puck sport-icon"></i><h5 style="font-weight: 700;">Hockey</h5></div>
-          </a>
-        </div>
-        <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
-          <a href="{% url 'sport_detail' 'Tennis' %}" style="text-decoration: none; color: inherit;">
-            <div class="sport-category-card"><i class="fa fa-table-tennis sport-icon"></i><h5 style="font-weight: 700;">Tennis</h5></div>
-          </a>
-        </div>
-      </div>
-      </div>
-      
-    </div>
-  </div>
-
-  <div id="courts" style="padding: 100px 0; background: #fff;">
+  <footer style="background: #0f172a; padding: 100px 0 30px 0; color: #94a3b8; border-top: 4px solid #10b981;">
     <div class="container">
       <div class="row mb-5">
-        <div class="col-12 text-center">
-          <h2 class="section-title">Live Facility Inventory</h2>
-          <p class="section-subtitle">Currently displaying all courts fetched from the PostgreSQL database.</p>
-        </div>
-      </div>
-      
-      <div class="row">
-        {% for court in courts %}
-        <div class="col-lg-4 col-md-6">
-          <div class="court-card">
-            <div class="court-header">
-              <h4 style="margin: 0; font-weight: 800; font-size: 22px;">{{ court.name }}</h4>
-            </div>
-            <div class="court-body">
-              <div class="d-flex justify-content-between align-items-center mb-4">
-                <span style="font-weight: 700; color: #1e3a8a; font-size: 16px;">
-                  <i class="fa fa-tag mr-2"></i> {{ court.sport_type }}
-                </span>
-                {% if court.is_active %}
-                  <span class="status-badge status-open"><i class="fa fa-check-circle"></i> Available</span>
-                {% else %}
-                  <span class="status-badge status-closed"><i class="fa fa-wrench"></i> Maintenance</span>
-                {% endif %}
-              </div>
-              <hr style="border-color: #f1f5f9; margin-bottom: 25px;">
-              <a href="#" class="btn book-btn text-center d-block">
-                <i class="fa fa-calendar-plus-o"></i> Request Time Slot
-              </a>
-            </div>
-          </div>
-        </div>
-        {% empty %}
-        <div class="col-12 text-center py-5">
-          <i class="fa fa-database" style="font-size: 60px; color: #cbd5e1; margin-bottom: 20px;"></i>
-          <h3 style="color: #64748b; font-weight: 700;">Database is currently empty.</h3>
-          <p class="text-muted">No courts have been created. Please log into the Django Admin dashboard to populate the inventory.</p>
-        </div>
-        {% endfor %}
-        </div>
-    </div>
-  </div>
-
-  <div id="pricing" style="padding: 100px 0; background: #f8f9fa;">
-    <div class="container">
-      <div class="row text-center mb-5">
-        <div class="col-12">
-          <h2 class="section-title">Membership Quotas</h2>
-          <p class="section-subtitle">Flexible plans for individuals and serious athletes.</p>
-        </div>
-      </div>
-      <div class="row justify-content-center">
+        
         <div class="col-lg-4 col-md-6 mb-4">
-          <div class="pricing-card">
-            <h4 style="font-weight: 800;">Guest Account</h4>
-            <div class="price-tag">Free</div>
-            <ul class="pricing-list">
-              <li><i class="fa fa-check"></i> Browse all facilities</li>
-              <li><i class="fa fa-check"></i> Standard priority queue</li>
-              <li><i class="fa fa-check"></i> Max 2 bookings per week</li>
-              <li><i class="fa fa-times" style="color:#ef4444;"></i> Automated n8n limit warnings</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="pricing-card premium">
-            <div style="background: #10b981; color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; font-weight: 700; margin-bottom: 15px; font-size: 12px;">RECOMMENDED</div>
-            <h4 style="font-weight: 800;">Pro Member</h4>
-            <div class="price-tag">$29<span style="font-size: 16px; color: #64748b;">/mo</span></div>
-            <ul class="pricing-list">
-              <li><i class="fa fa-check"></i> Access all premium courts</li>
-              <li><i class="fa fa-check"></i> High priority approvals</li>
-              <li><i class="fa fa-check"></i> Max 5 bookings per week</li>
-              <li><i class="fa fa-check"></i> Direct manager contact</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="faq" style="padding: 100px 0; background: #fff;">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-6 mb-4">
-          <h2 class="section-title" style="font-size: 30px;">Frequently Asked Questions</h2>
-          <p class="text-muted mb-4">Everything you need to know about facility rules and our automated booking system.</p>
-          
-          <div class="faq-box">
-            <h6 style="font-weight: 700;">What happens if I exceed my weekly limit?</h6>
-            <p class="text-muted mb-0" style="font-size: 14px;">Our automated n8n webhook will intercept the booking and immediately email the facility manager for a manual review.</p>
-          </div>
-          <div class="faq-box">
-            <h6 style="font-weight: 700;">How long does a pending request take?</h6>
-            <p class="text-muted mb-0" style="font-size: 14px;">Managers typically review and approve/reject bookings within 12 hours depending on facility maintenance schedules.</p>
-          </div>
-          <div class="faq-box">
-            <h6 style="font-weight: 700;">Can I book multiple courts at once?</h6>
-            <p class="text-muted mb-0" style="font-size: 14px;">No, to ensure fair access for all members, users may only have one active pending request at a time.</p>
+          <a href="/" style="color: #fff; font-size: 32px; font-weight: 900; text-decoration: none; display: block; margin-bottom: 25px;">
+            <i class="fa fa-trophy" style="color: #10b981;"></i> SportsHub
+          </a>
+          <p style="font-size: 15px; line-height: 1.8; margin-bottom: 25px;">
+            The premier automated booking system for modern sports facilities. Experience professional-grade courts tailored for athletes of all levels.
+          </p>
+          <div class="mt-4">
+            <a href="#" class="social-icon"><i class="fa fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fa fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fa fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fa fa-youtube"></i></a>
           </div>
         </div>
         
-        <div class="col-lg-6 align-self-center text-center">
-          <div style="background: #f8f9fa; padding: 40px; border-radius: 15px; border: 1px dashed #cbd5e1;">
-            <i class="fa fa-robot" style="font-size: 50px; color: #3b82f6; margin-bottom: 20px;"></i>
-            <h4 style="font-weight: 800;">Still Have Questions?</h4>
-            <p class="text-muted">Our OpenAI-powered facility assistant will be integrated here shortly to answer all your specific questions in real-time!</p>
-            <button class="btn btn-secondary disabled" style="cursor: not-allowed;"><i class="fa fa-comment-dots"></i> AI Chat Coming Soon</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <footer style="background: #0f172a; padding: 80px 0 30px 0; color: #94a3b8;">
-    <div class="container">
-      <div class="row mb-5">
-        <div class="col-lg-4 mb-4">
-          <h4 style="color: white; font-weight: 800; margin-bottom: 20px;"><i class="fa fa-trophy" style="color: #10b981;"></i> SportsHub</h4>
-          <p>The premier automated booking system for modern sports facilities. Built with Python, Django, PostgreSQL, and n8n.</p>
-        </div>
-        <div class="col-lg-4 mb-4">
-          <h5 style="color: white; font-weight: 700; margin-bottom: 20px;">Quick Links</h5>
-          <ul style="list-style: none; padding: 0;">
-            <li style="margin-bottom: 10px;"><a href="#" style="color: #94a3b8; text-decoration: none;">Dashboard</a></li>
-            <li style="margin-bottom: 10px;"><a href="#" style="color: #94a3b8; text-decoration: none;">Facility Rules</a></li>
-            <li style="margin-bottom: 10px;"><a href="#" style="color: #94a3b8; text-decoration: none;">Contact Manager</a></li>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 style="color: white; font-weight: 700; margin-bottom: 25px; font-size: 18px;">Platform</h5>
+          <ul style="list-style: none; padding: 0; line-height: 2.4;">
+            <li><a href="#" class="footer-link">Browse Courts</a></li>
+            <li><a href="#how-it-works" class="footer-link">How it Works</a></li>
+            <li><a href="#" class="footer-link">Memberships</a></li>
+            <li><a href="/admin" class="footer-link">Staff Login</a></li>
           </ul>
         </div>
-        <div class="col-lg-4 mb-4">
-          <h5 style="color: white; font-weight: 700; margin-bottom: 20px;">Arena Headquarters</h5>
-          <p><i class="fa fa-map-marker-alt mr-2"></i> 123 Athletics Boulevard, City Center</p>
-          <p><i class="fa fa-envelope mr-2"></i> support@sportshub-arena.com</p>
-          <p><i class="fa fa-phone mr-2"></i> +1 (555) 123-4567</p>
+        
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 style="color: white; font-weight: 700; margin-bottom: 25px; font-size: 18px;">Support</h5>
+          <ul style="list-style: none; padding: 0; line-height: 2.4;">
+            <li><a href="#" class="footer-link">FAQ & Help</a></li>
+            <li><a href="#" class="footer-link">Facility Rules</a></li>
+            <li><a href="#" class="footer-link">Cancellation Policy</a></li>
+            <li><a href="#" class="footer-link">Contact Us</a></li>
+          </ul>
         </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h5 style="color: white; font-weight: 700; margin-bottom: 25px; font-size: 18px;">Stay Updated</h5>
+          <p style="font-size: 15px; margin-bottom: 20px;">Subscribe to our newsletter for exclusive pro membership discounts and facility updates.</p>
+          <form action="#" method="get" class="d-flex" style="box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+            <input type="email" class="form-control" placeholder="Email Address" required style="border-radius: 8px 0 0 8px; border: none; padding: 15px 20px; font-weight: 600;">
+            <button type="submit" class="btn" style="background: #10b981; color: white; border-radius: 0 8px 8px 0; font-weight: 700; padding: 0 25px; transition: 0.3s;">
+              <i class="fa fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
       </div>
+      
       <div class="row">
-        <div class="col-12 text-center" style="border-top: 1px solid #1e293b; padding-top: 30px;">
-          <p>Copyright © 2026 Sports Facility Project. Designed for Checkpoint 3.</p>
+        <div class="col-12 text-center" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+          <p style="margin: 0; font-size: 14px; font-weight: 500;">Copyright © 2026 SportsHub Arena. Designed for Checkpoint 3.</p>
         </div>
       </div>
     </div>
@@ -331,5 +302,43 @@
 
   <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
   <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var searchDate = document.getElementById('searchDate');
+      if (searchDate) {
+        var today = new Date().toISOString().split('T')[0];
+        searchDate.setAttribute('min', today);
+      }
+    });
+
+    function filterCourts(selectedSport) {
+      var section = document.getElementById('dynamic-courts-section');
+      section.style.display = 'block';
+      
+      document.getElementById('dynamic-sport-title').innerText = selectedSport + ' Courts';
+      
+      var courts = document.querySelectorAll('.dynamic-court-item');
+      var matchCount = 0;
+      
+      courts.forEach(function(court) {
+        if (court.getAttribute('data-sport') === selectedSport) {
+          court.style.display = 'block';
+          matchCount++;
+        } else {
+          court.style.display = 'none';
+        }
+      });
+      
+      var noCourtsMsg = document.getElementById('no-courts-message');
+      if (matchCount === 0) {
+        noCourtsMsg.style.display = 'block';
+      } else {
+        noCourtsMsg.style.display = 'none';
+      }
+      
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
 </body>
 </html>

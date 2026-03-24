@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manager Control Center | SportsHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; background-color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Distinct Admin Header (Darker to separate from the client side) */
+    .admin-header { background-color: #020617; padding: 20px 0; border-bottom: 4px solid #3b82f6; }
+    .page-title-area { padding: 40px 0; background: #fff; border-bottom: 1px solid #e2e8f0; margin-bottom: 40px; }
+    
+    /* Premium Data Table */
+    .admin-card { background: #fff; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; overflow: hidden; }
+    .table { margin-bottom: 0; }
+    .table thead th { background: #f1f5f9; color: #475569; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; border-bottom: 2px solid #e2e8f0; padding: 15px 20px; }
+    .table tbody td { padding: 20px; vertical-align: middle; color: #0f172a; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
+    .table tbody tr:hover { background: #f8fafc; }
+    
+    /* Status Pills */
+    .status-pill { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; }
+    .status-pending { background: #fef3c7; color: #b45309; }
+    .status-approved { background: #d1fae5; color: #065f46; }
+    .status-rejected { background: #fee2e2; color: #991b1b; }
+    
+    /* Action Buttons */
+    .action-btn { border: none; padding: 8px 15px; border-radius: 8px; font-weight: 700; font-size: 13px; transition: 0.2s; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-approve { background: #10b981; color: white; margin-right: 5px; }
+    .btn-approve:hover { background: #059669; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2); }
+    .btn-reject { background: #ef4444; color: white; }
+    .btn-reject:hover { background: #dc2626; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); }
+  </style>
+</head>
+<body>
+
+  <div class="admin-header">
+    <div class="container-fluid px-5 d-flex justify-content-between align-items-center">
+      <div style="color: #fff; font-size: 20px; font-weight: 900; letter-spacing: 1px;">
+        <i class="fa fa-shield-alt" style="color: #3b82f6; margin-right: 10px;"></i> SPORTSHUB <span style="color: #cbd5e1; font-weight: 400; margin-left: 10px;">| Manager Portal</span>
+      </div>
+      <div>
+        <span style="color: #94a3b8; font-weight: 600; margin-right: 20px; font-size: 14px;">Logged in as: <span style="color: white;">{{ user.username }}</span></span>
+        <a href="/" style="color: #3b82f6; font-weight: 700; text-decoration: none; font-size: 14px; text-transform: uppercase;"><i class="fa fa-external-link-alt mr-1"></i> Return to Live Site</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-title-area">
+    <div class="container-fluid px-5 d-flex justify-content-between align-items-center">
+      <div>
+        <h2 style="font-weight: 900; color: #0f172a; margin: 0 0 5px 0; font-size: 32px;">Master Schedule</h2>
+        <p style="color: #64748b; margin: 0; font-weight: 500;">Review, approve, and manage all incoming facility requests.</p>
+      </div>
+      <div>
+        <button class="btn btn-outline-secondary font-weight-bold"><i class="fa fa-download mr-2"></i> Export Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid px-5 mb-5">
+    <div class="admin-card">
+      <div class="table-responsive">
+        <table class="table borderless">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Client Name</th>
+              <th>Facility Requested</th>
+              <th>Date & Time</th>
+              <th>Status</th>
+              <th class="text-right">Quick Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in bookings %}
+            <tr>
+              <td style="color: #94a3b8;">#{{ booking.id }}</td>
+              <td>
+                <div style="display: flex; align-items: center;">
+                  <div style="background: #e2e8f0; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: #64748b; font-weight: 800; font-size: 14px;">
+                    {{ booking.user.username|make_list|first|upper }}
+                  </div>
+                  {{ booking.user.username }}
+                </div>
+              </td>
+              <td>
+                <div style="color: #0f172a;">{{ booking.court.name }}</div>
+                <div style="font-size: 12px; color: #64748b;"><i class="fa fa-tag mr-1"></i> {{ booking.court.sport_type }}</div>
+              </td>
+              <td>
+                <div style="color: #0f172a;">{{ booking.date }}</div>
+                <div style="font-size: 13px; color: #3b82f6; font-weight: 700;"><i class="fa fa-clock mr-1"></i> {{ booking.time_slot }}</div>
+              </td>
+              <td>
+                {% if booking.status == 'Pending' %}
+                  <span class="status-pill status-pending">Pending</span>
+                {% elif booking.status == 'Approved' %}
+                  <span class="status-pill status-approved">Approved</span>
+                {% else %}
+                  <span class="status-pill status-rejected">Rejected</span>
+                {% endif %}
+              </td>
+              <td class="text-right">
+                {% if booking.status == 'Pending' %}
+                  <form method="POST" action="{% url 'manager_dashboard' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                    <input type="hidden" name="action" value="approve">
+                    <button type="submit" class="action-btn btn-approve" title="Approve"><i class="fa fa-check"></i></button>
+                  </form>
+                  <form method="POST" action="{% url 'manager_dashboard' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                    <input type="hidden" name="action" value="reject">
+                    <button type="submit" class="action-btn btn-reject" title="Reject"><i class="fa fa-times"></i></button>
+                  </form>
+                {% else %}
+                  <span style="color: #cbd5e1; font-size: 13px; font-weight: 700;"><i class="fa fa-lock mr-1"></i> Locked</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="text-center py-5">
+                <i class="fa fa-inbox" style="font-size: 40px; color: #cbd5e1; margin-bottom: 15px;"></i>
+                <h5 style="color: #64748b; font-weight: 700;">No bookings in the system.</h5>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
